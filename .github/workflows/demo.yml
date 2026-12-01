@@ -1,0 +1,52 @@
+name: CIS637 Architecture Demo
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      intentional_failure:
+        description: 'Demonstrate failed validation (skip deployment)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Build website
+        run: |
+          mkdir -p dist
+          cp index.html dist/
+      - name: Test website
+        env:
+          INTENTIONAL_FAILURE: ${{ inputs.intentional_failure }}
+        run: |
+          test "$INTENTIONAL_FAILURE" != "true"
+          test -s dist/index.html
+          grep -q 'CIS 637' dist/index.html
+          grep -q 'data-status="ready"' dist/index.html
+          echo "All website validation checks passed."
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload build artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
