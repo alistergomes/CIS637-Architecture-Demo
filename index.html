@@ -1,34 +1,61 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CIS 637 | GitHub Architecture Demo</title>
-<style>
-:root{color-scheme:light;--navy:#142d48;--blue:#2563a6;--muted:#52667a;--line:#dbe5ef}*{box-sizing:border-box}body{margin:0;background:#f2f6fa;color:var(--navy);font:16px/1.6 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:48px 24px}header{background:var(--navy);color:white;padding:32px;border-radius:16px}h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:12px 0}h2{margin-top:30px}p{margin:8px 0}.eyebrow{font-size:13px;letter-spacing:2px;font-weight:700;color:#bbd7f5}.badge{display:inline-block;border-radius:99px;padding:5px 13px;background:#dcfce7;color:#166534;font-weight:650;font-size:14px}.version{color:#bbd7f5;font-size:14px}ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}li{background:white;border:1px solid var(--line);border-radius:12px;padding:20px}li b{display:block}li span{color:var(--blue);font-size:13px;font-weight:700}li p,footer{color:var(--muted);font-size:14px}.note{background:white;border-left:4px solid var(--blue);padding:15px 20px;border-radius:6px}a{color:var(--blue)}footer{margin-top:24px}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CIS 637 - GitHub Architecture Demo</title>
+  <style>
+    body { margin: 0; background: #fff; color: #222; font: 16px/1.5 Arial, Helvetica, sans-serif; }
+    .top { background: #174734; color: white; padding: 12px 24px; font-size: 15px; }
+    main { max-width: 900px; margin: 30px auto; padding: 0 24px; }
+    h1 { font: bold 32px/1.2 Georgia, serif; margin: 16px 0 8px; }
+    h2 { font-size: 20px; margin: 26px 0 10px; }
+    .byline { color: #555; margin: 0 0 20px; }
+    .metadata { border-top: 1px solid #bbb; border-bottom: 1px solid #bbb; padding: 10px 0; margin-bottom: 20px; }
+    #version { font-family: monospace; font-size: 16px; font-weight: bold; }
+    .status { color: #174734; font-weight: bold; }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    th, td { border: 1px solid #b9b9b9; padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: #eceeea; }
+    td:first-child { width: 30px; text-align: center; }
+    td:nth-child(2) { width: 34%; }
+    a { color: #1556a0; }
+    footer { border-top: 1px solid #bbb; margin-top: 26px; padding: 12px 0; font-size: 13px; color: #555; }
+    @media(max-width: 600px) { main { padding: 0 14px; } h1 { font-size: 26px; } th, td { padding: 7px; } }
+  </style>
 </head>
 <body>
-<main>
-<header>
-<p class="eyebrow">CIS 637 · SOFTWARE DESIGN AND ARCHITECTURE</p>
-<h1>From commit to deployment</h1>
-<p>A live GitHub Actions demonstration</p>
-<p><span class="badge">Deployment successful</span></p>
-<p class="version" id="version">Version 2.0</p>
-</header>
-<h2>Six architectural components</h2>
-<ol>
-<li><span>01</span><b>Authenticatin</b><p>Verify identity and permissions.</p></li>
-<li><span>02</span><b>Repository and Storage Tier</b><p>Store the source code.</p></li>
-<li><span>03</span><b>Event Distribution</b><p>A push triggers the workflow.</p></li>
-<li><span>04</span><b>Actions Control Plane</b><p>Queue and schedule jobs.</p></li>
-<li><span>05</span><b>Build and Test Execution</b><p>A hosted runner validates and packages the site.</p></li>
-<li><span>06</span><b>Deployment</b><p>Publish the validated artifact to GitHub Pages.</p></li>
-</ol>
-<p class="note" id="deployment-check" data-status="ready">A commit can succeed before its workflow finishes. Deployment only proceeds after validation passes.</p>
-<p><a href="https://github.com/alistergomes/CIS637-Architecture-Demo/actions">View real workflow runs</a> · <a href="https://github.com/alistergomes/CIS637-Architecture-Demo">View source code</a></p>
-<footer>Alister Gomes · Nazia Hassan · Murali Kannan<br>Educational demonstration. The six-component model is an architectural abstraction; internal replication is not measured here.</footer>
-</main>
+  <div class="top">Cleveland State University &nbsp; / &nbsp; CIS 637</div>
+  <main>
+    <h1>Architectural Analysis of GitHub</h1>
+    <p class="byline">Software Design and Architecture &mdash; Fall 2026<br>
+      Alister Gomes, Nazia Hassan and Murali Kannan</p>
+    <div class="metadata">
+      Release: <span id="version">Version 2.0</span><br>
+      Status: <span class="status">Deployed</span>
+    </div>
+
+    <h2>Project demonstration</h2>
+    <p>This page is built, tested and published by a GitHub Actions workflow whenever a change is pushed to the main branch.</p>
+
+    <h2>Push-to-deployment workflow</h2>
+    <table>
+      <thead><tr><th scope="col">#</th><th scope="col">Component</th><th scope="col">Responsibility</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Authentication</td><td>Verify the user's identity and permissions.</td></tr>
+        <tr><td>2</td><td>Repository and Storage Tier</td><td>Store the source code.</td></tr>
+        <tr><td>3</td><td>Event Distribution</td><td>Trigger the workflow after a push.</td></tr>
+        <tr><td>4</td><td>Actions Control Plane</td><td>Queue and schedule workflow jobs.</td></tr>
+        <tr><td>5</td><td>Build and Test Execution</td><td>Validate and package the website on a hosted runner.</td></tr>
+        <tr><td>6</td><td>Deployment</td><td>Publish the validated artifact to GitHub Pages.</td></tr>
+      </tbody>
+    </table>
+    <p id="deployment-check" data-status="ready">The commit is accepted before the build and deployment finish, illustrating asynchronous processing.</p>
+
+    <h2>Project links</h2>
+    <p><a href="https://github.com/alistergomes/CIS637-Architecture-Demo">Source repository</a> &nbsp; | &nbsp;
+      <a href="https://github.com/alistergomes/CIS637-Architecture-Demo/actions">Workflow history</a></p>
+    <footer>CIS 637 course project. The demonstration shows observable workflow behavior, not internal storage replication.</footer>
+  </main>
 </body>
 </html>
