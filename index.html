@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIS 637 | GitHub Architecture Demo</title>
+<style>
+:root{color-scheme:light;--navy:#142d48;--blue:#2563a6;--muted:#52667a;--line:#dbe5ef}*{box-sizing:border-box}body{margin:0;background:#f2f6fa;color:var(--navy);font:16px/1.6 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:48px 24px}header{background:var(--navy);color:white;padding:32px;border-radius:16px}h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:12px 0}h2{margin-top:30px}p{margin:8px 0}.eyebrow{font-size:13px;letter-spacing:2px;font-weight:700;color:#bbd7f5}.badge{display:inline-block;border-radius:99px;padding:5px 13px;background:#dcfce7;color:#166534;font-weight:650;font-size:14px}.version{color:#bbd7f5;font-size:14px}ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}li{background:white;border:1px solid var(--line);border-radius:12px;padding:20px}li b{display:block}li span{color:var(--blue);font-size:13px;font-weight:700}li p,footer{color:var(--muted);font-size:14px}.note{background:white;border-left:4px solid var(--blue);padding:15px 20px;border-radius:6px}a{color:var(--blue)}footer{margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="eyebrow">CIS 637 · SOFTWARE DESIGN AND ARCHITECTURE</p>
+<h1>From commit to deployment</h1>
+<p>A live GitHub Actions demonstration</p>
+<p><span class="badge">Deployment successful</span></p>
+<p class="version" id="version">Version 1.0</p>
+</header>
+<h2>Six architectural components</h2>
+<ol>
+<li><span>01</span><b>Authentication</b><p>Verify identity and permissions.</p></li>
+<li><span>02</span><b>Repository and Storage Tier</b><p>Store the source code.</p></li>
+<li><span>03</span><b>Event Distribution</b><p>A push triggers the workflow.</p></li>
+<li><span>04</span><b>Actions Control Plane</b><p>Queue and schedule jobs.</p></li>
+<li><span>05</span><b>Build and Test Execution</b><p>A hosted runner validates and packages the site.</p></li>
+<li><span>06</span><b>Deployment</b><p>Publish the validated artifact to GitHub Pages.</p></li>
+</ol>
+<p class="note" id="deployment-check" data-status="ready">A commit can succeed before its workflow finishes. Deployment only proceeds after validation passes.</p>
+<p><a href="https://github.com/alistergomes/CIS637-Architecture-Demo/actions">View real workflow runs</a> · <a href="https://github.com/alistergomes/CIS637-Architecture-Demo">View source code</a></p>
+<footer>Alister Gomes · Nazia Hassan · Murali Kannan<br>Educational demonstration. The six-component model is an architectural abstraction; internal replication is not measured here.</footer>
+</main>
+</body>
+</html>
